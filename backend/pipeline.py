@@ -13,6 +13,7 @@ import config
 import llm
 import rag
 import regras as R
+from memoria import sensivel
 
 
 @dataclass
@@ -144,7 +145,12 @@ def para_interface(texto: str, citados: list[str], respostas: dict, resultado: d
     }
 
 
-def processar(sessao: Sessao, mensagem: str) -> dict:
+def processar(sessao: Sessao, mensagem: str, memorias: list[str] | None = None, logado: bool = False) -> dict:
+    """Processa uma mensagem. Não acessa banco: quem chama decide o que salvar.
+
+    memorias: fatos que o usuário contou em conversas anteriores (só para usuários logados).
+    logado: se True, sugestões de conteúdo serão enviadas para revisão.
+    """
     sessao.historico.append({"role": "user", "content": mensagem})
     sessao.historico = sessao.historico[-config.MAX_HISTORICO:]
     if sessao.historico[0]["role"] != "user":   # a conversa enviada ao modelo deve começar pelo usuário
@@ -159,12 +165,24 @@ def processar(sessao: Sessao, mensagem: str) -> dict:
     perfil = R.classificar(sessao.respostas)["perfil"]
     pedidos = avaliar_pedidos(ext.produtos_pedidos, perfil, sessao.respostas)
     estado, resultado = montar_estado(sessao.respostas, ext, pedidos)
+    estado["conta"] = "logada" if logado else "anonima"
+    if memorias:
+        estado["memorias_do_usuario"] = memorias
+    sugestao = ext.sugestao_conteudo if ext.sugestao_conteudo and not sensivel(ext.sugestao_conteudo) else None
+    if sugestao and logado:
+        estado["sugestao_registrada"] = sugestao
+    elif sugestao:
+        estado["sugestao_nao_registrada"] = "Para enviar sugestões de conteúdo ao grupo, o usuário precisa entrar na conta."
     trechos = selecionar_trechos(f"{ext.consulta_busca} {mensagem}", ext, perfil, pedidos)
 
     texto, citados, uso_resp = llm.responder(sessao.historico, estado, trechos, sessao.id)
     sessao.historico.append({"role": "assistant", "content": texto})
 
     saida = para_interface(texto, citados, sessao.respostas, resultado, pedidos)
+    saida["_memoria"] = {  # o app salva no banco; não vai para a interface
+        "fatos": [f for f in ext.fatos_para_lembrar if not sensivel(f)] if logado else [],
+        "sugestao": sugestao if logado else None,
+    }
     saida["_debug"] = {  # usado pelos experimentos; a interface ignora
         "extracao": ext.model_dump(),
         "trechos": [t.id for t in trechos],

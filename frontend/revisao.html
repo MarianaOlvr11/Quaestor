@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revisão de sugestões · Quaestor</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { overflow: auto; }
+    .revisao { position: relative; z-index: 1; max-width: 860px; margin: 40px auto; padding: 0 16px 40px; }
+    .revisao header { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .revisao h1 { font-family: var(--font-display); font-size: 28px; margin: 0; letter-spacing: -0.02em; }
+    .revisao header a { margin-left: auto; text-decoration: none; color: var(--text); }
+    .sug { padding: 18px; border-radius: 20px; margin-top: 12px; display: grid; gap: 10px; }
+    .sug p { margin: 0; font-size: 15px; line-height: 1.5; }
+    .sug .meta { font-size: 12.5px; color: var(--faint); }
+    .sug textarea { font: inherit; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(40,36,30,.15); background: rgba(255,255,255,.9); resize: vertical; min-height: 44px; }
+    .sug .acoes { display: flex; gap: 8px; }
+    .aviso { padding: 18px; border-radius: 20px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <main class="revisao">
+    <header>
+      <img class="brand-logo" src="img/quaestor-icon.webp" alt="" width="48" height="48">
+      <div>
+        <h1>Sugestões de conteúdo</h1>
+        <div class="brand-sub">Aprovar não altera a base: o grupo pesquisa a fonte e atualiza o .md em dados/conteudo.</div>
+      </div>
+      <a class="pill-btn" href="/">Voltar ao Quaestor</a>
+    </header>
+    <div class="tabs" role="tablist">
+      <button class="tab active" type="button" data-status="pendente">Pendentes</button>
+      <button class="tab" type="button" data-status="aprovada">Aprovadas</button>
+      <button class="tab" type="button" data-status="rejeitada">Rejeitadas</button>
+    </div>
+    <div id="lista"></div>
+  </main>
+  <script>
+    const lista = document.getElementById("lista");
+    let status = "pendente";
+
+    async function api(caminho, opcoes = {}) {
+      const r = await fetch(caminho, { headers: { "Content-Type": "application/json" }, ...opcoes });
+      const dados = await r.json().catch(() => ({}));
+      if (!r.ok) throw Object.assign(new Error(dados.detail || `erro ${r.status}`), { status: r.status });
+      return dados;
+    }
+
+    function aviso(texto) {
+      lista.innerHTML = "";
+      const d = document.createElement("div");
+      d.className = "card aviso";
+      d.textContent = texto;
+      lista.appendChild(d);
+    }
+
+    async function carregar() {
+      try {
+        const sugs = await api(`/api/sugestoes?status=${status}`);
+        lista.innerHTML = "";
+        if (!sugs.length) return aviso("Nenhuma sugestão aqui.");
+        for (const s of sugs) {
+          const card = document.createElement("div");
+          card.className = "card sug";
+          const p = document.createElement("p");
+          p.textContent = s.texto;
+          const meta = document.createElement("div");
+          meta.className = "meta";
+          meta.textContent = `Recebida em ${new Date(s.criada_em).toLocaleString("pt-BR")}` +
+            (s.revisor ? ` · revisada por ${s.revisor}` : "") + (s.nota ? ` · nota: ${s.nota}` : "");
+          card.append(p, meta);
+          if (status === "pendente") {
+            const nota = document.createElement("textarea");
+            nota.placeholder = "Nota da revisão (ex.: fonte consultada, o que mudar no .md)";
+            const acoes = document.createElement("div");
+            acoes.className = "acoes";
+            for (const [rotulo, st, classe] of [["Aprovar", "aprovada", "primary"], ["Rejeitar", "rejeitada", ""]]) {
+              const b = document.createElement("button");
+              b.className = `pill-btn ${classe}`;
+              b.textContent = rotulo;
+              b.addEventListener("click", async () => {
+                b.disabled = true;
+                await api(`/api/sugestoes/${s.id}/revisar`, { method: "POST", body: JSON.stringify({ status: st, nota: nota.value || null }) });
+                carregar();
+              });
+              acoes.appendChild(b);
+            }
+            card.append(nota, acoes);
+          }
+          lista.appendChild(card);
+        }
+      } catch (err) {
+        if (err.status === 401) aviso("Entre na sua conta no Quaestor para revisar sugestões.");
+        else if (err.status === 403) aviso("Sua conta não é de revisor. Peça ao grupo para rodar scripts/criar_revisor.py com seu nome de usuário.");
+        else aviso(`Não consegui carregar as sugestões (${err.message}).`);
+      }
+    }
+
+    document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x === t));
+      status = t.dataset.status;
+      carregar();
+    }));
+    carregar();
+  </script>
+</body>
+</html>

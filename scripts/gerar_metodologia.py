@@ -148,6 +148,16 @@ versao_regras: '{reg['versao']}'
     linhas += ["", "Quando o objetivo informado é reserva de emergência, o Quaestor usa a carteira de reserva, só com produtos de liquidez diária e baixo risco."]
     partes.append(secao("Carteiras modelo do Quaestor", *linhas))
 
+    # uma seção por carteira: a busca encontra direto "por que 60% no Tesouro Selic?"
+    racional = reg.get("racional_carteiras", {})
+    if racional.get("geral"):
+        partes.append(secao("Como o Quaestor define os percentuais das carteiras", racional["geral"]))
+    for nome, cart in reg["carteiras_modelo"].items():
+        if nome in racional:
+            itens = ", ".join(f"{R.CATALOGO[p]['nome']} {pct}%" for p, pct in cart.items())
+            partes.append(secao(f"Por que a carteira {PERFIL[nome].lower()} do Quaestor tem essas proporções",
+                                f"Composição: {itens}.", "", racional[nome]))
+
     linhas = ["O Quaestor bloqueia um produto e explica o motivo nas seguintes situações:", ""]
     linhas += [f"- {m['mensagem']} ({m['base']})" for m in reg["motivos_bloqueio"]]
     partes.append(secao("Por que o Quaestor bloqueia um produto", *linhas))

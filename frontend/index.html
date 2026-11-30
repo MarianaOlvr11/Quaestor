@@ -48,6 +48,10 @@
           <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
           Nova conversa
         </button>
+        <button class="nav-item" data-action="history">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></span>
+          Histórico
+        </button>
         <button class="nav-item" data-action="open-panel">
           <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg></span>
           Meu perfil
@@ -65,6 +69,12 @@
       <div class="sidebar-coin coin-wrap" aria-hidden="true"><img class="coin" src="img/quaestor-coin.webp" alt=""></div>
 
       <div class="sidebar-foot">
+        <button class="account-chip" id="accountChip" type="button">
+          <span class="avatar-ini" id="accountIni" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg>
+          </span>
+          <span class="account-text"><small id="accountSub">Visitante</small><span id="accountName">Entrar ou criar conta</span></span>
+        </button>
         <div class="model-chip" title="Modelo usado pelo assistente">
           <img class="gico xs" src="icons/zap.svg" alt="">
           <span class="model-text"><small>Powered by</small>Claude Haiku 5.5</span>
@@ -198,9 +208,81 @@
       <li>A <strong>classificação final</strong> e o <strong>bloqueio de produtos</strong> são feitos por regras programadas — o modelo não pode liberar um produto incompatível.</li>
       <li>As explicações usam uma base de conteúdo revisada (CVM, ANBIMA, Tesouro Direto, FGC, Banco Central), com a fonte indicada.</li>
     </ol>
+    <h3 class="modal-sub">Privacidade</h3>
+    <p class="muted">Sem conta, nada é guardado depois que você fecha a página. Com conta, o Quaestor guarda apenas: seu nome de usuário, a senha protegida por hash, suas conversas, as respostas do perfil e fatos que você contou (memórias). Você pode ver e apagar suas memórias, baixar todos os seus dados ou excluir a conta a qualquer momento. As mensagens são processadas pela API da Anthropic (Claude) para gerar as respostas.</p>
     <p class="muted">Projeto acadêmico — IFSP Pirituba. Não é recomendação de investimento. Não informe CPF, senhas ou dados bancários.</p>
     <form method="dialog"><button class="pill-btn primary">Entendi</button></form>
   </dialog>
+
+  <!-- Entrar / criar conta -->
+  <dialog class="modal" id="authModal">
+    <div class="modal-head">
+      <img class="brand-logo" src="img/quaestor-icon.webp" alt="" width="56" height="56">
+      <div>
+        <h2 id="authTitle">Entrar no Quaestor</h2>
+        <p class="muted" id="authHint">Com uma conta, o Quaestor guarda seu histórico e lembra do seu perfil.</p>
+      </div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab active" type="button" data-tab="entrar" role="tab">Entrar</button>
+      <button class="tab" type="button" data-tab="cadastro" role="tab">Criar conta</button>
+    </div>
+    <form id="authForm" class="auth-form" autocomplete="on">
+      <label>Nome de usuário
+        <input id="authUser" name="username" autocomplete="username" required minlength="3" maxlength="30"
+               pattern="[a-z0-9_.]{3,30}" placeholder="ex.: ana.silva" autocapitalize="none" spellcheck="false">
+      </label>
+      <small class="field-hint">Letras minúsculas, números, ponto ou _. Não use seu nome completo nem e-mail.</small>
+      <label>Senha
+        <input id="authPass" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="200">
+      </label>
+      <label class="check cadastro-only" hidden>
+        <input type="checkbox" id="authConsent">
+        <span>Li e aceito o que o Quaestor guarda (veja "Privacidade" em <a href="#" data-open-about>Como funciona</a>). Posso apagar meus dados quando quiser.</span>
+      </label>
+      <p class="form-error" id="authError" role="alert" hidden></p>
+      <div class="modal-actions">
+        <button class="pill-btn" type="button" data-close>Cancelar</button>
+        <button class="pill-btn primary" type="submit" id="authSubmit">Entrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Histórico -->
+  <dialog class="modal" id="historyModal">
+    <h2>Histórico de conversas</h2>
+    <ul class="list" id="historyList"></ul>
+    <p class="muted empty-msg" id="historyEmpty" hidden>Você ainda não tem conversas salvas.</p>
+    <div class="modal-actions"><button class="pill-btn" type="button" data-close>Fechar</button></div>
+  </dialog>
+
+  <!-- Minha conta -->
+  <dialog class="modal" id="accountModal">
+    <h2>Minha conta · <span id="accountTitle"></span></h2>
+    <h3 class="modal-sub">O que o Quaestor lembra sobre você</h3>
+    <p class="muted">Fatos que você contou nas conversas. Eles personalizam as respostas, mas não mudam seu perfil.</p>
+    <ul class="list" id="memoryList"></ul>
+    <p class="muted empty-msg" id="memoryEmpty" hidden>Nenhuma memória guardada.</p>
+    <div class="account-actions">
+      <button class="pill-btn" type="button" id="btnClearMemories">Apagar todas as memórias</button>
+      <button class="pill-btn" type="button" id="btnForgetProfile">Esquecer meu perfil</button>
+      <button class="pill-btn" type="button" id="btnExport">Baixar meus dados</button>
+      <a class="pill-btn" id="linkReview" href="revisao.html" hidden>Revisar sugestões</a>
+      <button class="pill-btn" type="button" id="btnLogout">Sair</button>
+    </div>
+    <details class="danger-zone">
+      <summary>Excluir minha conta</summary>
+      <p class="muted">Apaga conta, conversas, perfil, memórias e sugestões. Não pode ser desfeito.</p>
+      <form id="deleteForm" class="auth-form">
+        <label>Confirme sua senha <input type="password" id="deletePass" autocomplete="current-password" required></label>
+        <p class="form-error" id="deleteError" role="alert" hidden></p>
+        <button class="pill-btn danger" type="submit">Excluir conta definitivamente</button>
+      </form>
+    </details>
+    <div class="modal-actions"><button class="pill-btn" type="button" data-close>Fechar</button></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="app.js"></script>
 </body>

@@ -15,6 +15,23 @@ Cada mensagem passa por quatro etapas (`backend/pipeline.py`):
 
 Se a API falhar, a interface mostra um aviso de erro — nunca uma resposta inventada.
 
+## Contas, histórico e memória
+
+- **Sem conta**, o Quaestor funciona normalmente e **nada é guardado** depois que a página fecha.
+- **Com conta** (nome de usuário + senha, sem e-mail — minimização de dados; o cadastro exige consentimento):
+  - as conversas ficam no **Histórico**;
+  - as respostas do perfil são reaproveitadas em conversas novas;
+  - o Quaestor guarda **memórias**: fatos que o usuário contou (ex.: "está juntando para a entrada de um apartamento"). Elas personalizam as respostas, mas não são fontes e não mudam perfil nem carteira. Dados sensíveis (CPF, cartão, e-mail, telefone, senhas) são descartados antes de salvar;
+  - o usuário pode apagar memórias, esquecer o perfil, **baixar todos os seus dados** e **excluir a conta** (apaga tudo em cascata).
+- **Sugestões de conteúdo**: quando o usuário afirma algo novo sobre investimentos ("a taxa X mudou"), a informação vai para uma fila de revisão — **não entra na base**. Revisores do grupo avaliam em `/revisao.html`. Uma sugestão aprovada vira tarefa: o grupo confere em fonte oficial e atualiza o `.md` em `dados/conteudo/`.
+
+```bash
+python scripts/criar_revisor.py nome.de.usuario     # dá papel de revisor (a conta precisa existir)
+python scripts/exportar_sugestoes.py                # gera sugestoes_aprovadas.md para o grupo
+```
+
+Os experimentos chamam `pipeline.processar` direto, sem banco e sem memória, para não misturar variáveis.
+
 ## Estrutura
 
 ```
@@ -22,6 +39,10 @@ Quaestor/
 ├── frontend/              # interface web (HTML, CSS e JS puros)
 ├── backend/
 │   ├── app.py             # FastAPI: POST /api/chat, GET /api/health e a interface
+│   ├── db.py              # modelos do banco (SQLAlchemy): usuários, conversas, memórias, sugestões
+│   ├── auth.py            # senha (argon2), sessão em cookie, consentimento
+│   ├── memoria.py         # memórias do usuário e sugestões (com filtro de dados sensíveis)
+│   ├── rotas/             # rotas de conta, histórico e sugestões
 │   ├── pipeline.py        # extração → regras → busca → resposta
 │   ├── llm.py             # chamadas ao Claude (extração estruturada e resposta com citações)
 │   ├── rag.py             # índice BM25 da base de conteúdo
@@ -55,6 +76,16 @@ pip install -r backend/requirements.txt
 
 A chave fica só no servidor; o navegador nunca a recebe.
 
+## Banco de dados (Neon)
+
+O banco é um Postgres gratuito no [Neon](https://neon.com), com dois branches: `dev` (desenvolvimento e testes manuais) e `main` (site publicado).
+
+1. No Neon, abra o projeto, escolha o branch e clique em **Connect**; copie a connection string.
+2. No `.env`, coloque `DATABASE_URL=postgresql://...`. É um **segredo** (tem senha): só no `.env`, nunca no `.env.example`.
+3. As tabelas são criadas automaticamente quando o servidor sobe.
+
+Sem `DATABASE_URL`, o Quaestor usa um SQLite local em `var/` (fora do git). Em produção (HTTPS), defina `COOKIE_SEGURO=true`.
+
 ## Rodar
 
 ```bash
@@ -73,7 +104,7 @@ cd backend
 pytest -q
 ```
 
-Os testes usam um LLM simulado: não precisam de chave e não geram custo. Cobrem as regras (incluindo as 729 combinações de respostas), a busca e o fluxo da API.
+Os testes usam um LLM simulado e um SQLite temporário: não precisam de chave, não geram custo e nunca tocam no banco da nuvem. Cobrem as regras (incluindo as 729 combinações de respostas), a busca, o fluxo da API, contas, histórico, memórias, sugestões e exclusão de dados.
 
 ## Alterar as regras ou o catálogo
 

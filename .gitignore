@@ -20,3 +20,7 @@ Thumbs.db
 
 # logs de uso (tokens e custo) gerados localmente
 logs/
+
+# banco SQLite local (sem DATABASE_URL) e exportações
+var/
+sugestoes_aprovadas.md

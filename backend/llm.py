@@ -4,6 +4,8 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import re
+import unicodedata
 import time
 from datetime import datetime, timezone
 from typing import Literal, Optional
@@ -49,6 +51,10 @@ def _modelo_extracao() -> type[BaseModel]:
     campos["pede_ignorar_regras"] = (bool, False)
     campos["contradicao"] = (Optional[str], None)
     campos["consulta_busca"] = (str, Field(description="Busca curta com termos da área financeira"))
+    campos["fatos_para_lembrar"] = (list[str], Field(default_factory=list,
+                                    description="Fatos novos sobre o usuário, úteis em conversas futuras"))
+    campos["sugestao_conteudo"] = (Optional[str], Field(default=None,
+                                   description="Informação nova ou correção sobre investimentos afirmada pelo usuário"))
     return create_model("Extracao", **campos)
 
 
@@ -144,24 +150,21 @@ def responder(historico: list[dict], estado: dict, trechos: list, sessao: str) -
         }
         for t in trechos
     ]
-    ultima = historico[-1]["content"]
+    # O estado vai no prompt de sistema (fonte confiável). Dentro da mensagem do usuário, o modelo
+    # desconfiava que o próprio usuário tinha escrito o estado e se recusava a usá-lo.
+    sistema = (
+        f"{PROMPT_SISTEMA}\n\n# Estado atual da conversa (calculado agora pelas regras do Quaestor)\n"
+        f"{json.dumps(estado, ensure_ascii=False, indent=1)}"
+    )
     mensagens = [{"role": m["role"], "content": m["content"]} for m in historico[:-1]]
-    mensagens.append({
-        "role": "user",
-        "content": resultados + [{
-            "type": "text",
-            "text": (
-                f"<estado_do_sistema>\n{json.dumps(estado, ensure_ascii=False, indent=1)}\n</estado_do_sistema>\n\n"
-                f"<mensagem_do_usuario>\n{ultima}\n</mensagem_do_usuario>"
-            ),
-        }],
-    })
+    # as fontes do sistema de busca vão anexadas à última mensagem do usuário, antes do texto dela
+    mensagens.append({"role": "user", "content": resultados + [{"type": "text", "text": historico[-1]["content"]}]})
     inicio = time.perf_counter()
     resp = _chamar(
         cliente().messages.create,
         model=config.MODELO,
         max_tokens=config.MAX_TOKENS_RESPOSTA,
-        system=PROMPT_SISTEMA,
+        system=sistema,
         messages=mensagens,
         output_config={"effort": config.ESFORCO_RESPOSTA},
     )
@@ -173,10 +176,57 @@ def responder(historico: list[dict], estado: dict, trechos: list, sessao: str) -
     for bloco in resp.content:
         if bloco.type != "text":
             continue
-        partes.append(bloco.text)
-        for c in getattr(bloco, "citations", None) or []:
+        texto = bloco.text
+        citacoes = getattr(bloco, "citations", None) or []
+        for c in citacoes:
             src = getattr(c, "source", None)
             if src and src not in citados:
                 citados.append(src)
+        # o modelo costuma parafrasear e depois colar o trecho literal da fonte; o literal fica fora
+        # do texto (a fonte continua aparecendo como link na interface)
+        # só quando a frase anterior já terminou E já disse o mesmo; se o literal traz informação nova, ele fica
+        if (citacoes and partes and partes[-1].rstrip()[-1:] in ".!?:" and _eh_copia_literal(texto, citacoes)
+                and _ja_dito(texto, "".join(partes))):
+            continue
+        # o modelo às vezes emenda um trecho citado (que começa com maiúscula) a uma frase sem ponto final
+        if partes and texto[:1].isupper() and partes[-1].rstrip()[-1:].isalnum():
+            partes[-1] = partes[-1].rstrip() + ". "
+        partes.append(texto)
     uso = _registrar("resposta", sessao, resp, inicio, {"trechos_enviados": len(trechos), "trechos_citados": len(citados)})
-    return "".join(partes).strip(), citados, uso
+    return _limpar_texto("".join(partes)), citados, uso
+
+
+def _normalizar(t: str) -> str:
+    return " ".join(t.lower().split()).strip(" .")
+
+
+def _eh_copia_literal(texto: str, citacoes) -> bool:
+    alvo = _normalizar(texto)
+    if len(alvo) < 30:
+        return False
+    return any(alvo in _normalizar(getattr(c, "cited_text", "") or "") for c in citacoes)
+
+
+_VAZIAS = set("a o as os um uma de do da dos das em no na nos nas e ou que se por para com sem ao à é são não mais "
+               "pode podem seu sua seus suas como".split())
+
+
+def _palavras(t: str) -> set[str]:
+    """Radicais (5 letras, sem acento) das palavras com conteúdo: 'perda' e 'perdas' contam igual."""
+    t = "".join(c for c in unicodedata.normalize("NFKD", t.lower()) if not unicodedata.combining(c))
+    return {w[:5] for w in re.findall(r"\w+", t) if len(w) > 2 and w not in _VAZIAS}
+
+
+def _ja_dito(literal: str, anterior: str) -> bool:
+    """O literal repete a última frase já escrita? (metade ou mais dos radicais dele aparecem nela)"""
+    frases = [f for f in re.split(r"(?<=[.!?:])\s+", anterior.strip()) if f]
+    if not frases:
+        return False
+    lit = _palavras(literal)
+    return bool(lit) and len(lit & _palavras(frases[-1])) / len(lit) >= 0.5
+
+
+def _limpar_texto(t: str) -> str:
+    t = t.replace("**", "")                      # a interface mostra texto puro
+    t = "\n\n".join(p.strip() for p in t.split("\n\n"))
+    return t.replace(" .", ".").replace("..", ".").strip()

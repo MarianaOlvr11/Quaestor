@@ -44,6 +44,8 @@ const state = {
   sessionId: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
   busy: false,
   demo: false,
+  usuario: null,        // { nome_usuario, papel, perfil_salvo } quando logado
+  conversaId: null,     // conversa salva no banco (só com conta)
   perfil: { campos: {}, classificacao: null },
   carteira: null,
 };
@@ -73,6 +75,7 @@ function setDrawer(open) {
 function resetChat() {
   // nova sessão no servidor: a conversa anterior não é reaproveitada
   state.sessionId = crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
+  state.conversaId = null;
   chat.innerHTML = "";
   chatInner = null;
   state.perfil = { campos: {}, classificacao: null };
@@ -167,6 +170,7 @@ async function send(text) {
     addMessage("bot", `Não consegui responder agora (${res.erro}). Sua mensagem não foi registrada; tente enviar de novo em instantes.`);
   } else {
     const primeiraCarteira = !state.carteira && !!res.carteira;
+    if (res.conversa_id) state.conversaId = res.conversa_id;
     if (res.perfil) state.perfil = res.perfil;
     if (res.carteira) state.carteira = res.carteira;
     addMessage("bot", res.reply, { citations: res.citations, showPanelBtn: res.showPanelBtn ?? primeiraCarteira });
@@ -182,13 +186,17 @@ async function callApi(text) {
   const r = await fetch("/api/chat", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ session_id: state.sessionId, message: text }),
+    body: JSON.stringify({ session_id: state.sessionId, conversa_id: state.conversaId, message: text }),
   });
-  // 404/405/501: não há backend (ex.: servidor estático) → modo demonstração
-  if ([404, 405, 501].includes(r.status)) throw new Error(`sem backend (HTTP ${r.status})`);
+  // 404/405/501 sem corpo JSON: não há backend (ex.: servidor estático) → modo demonstração
+  if ([405, 501].includes(r.status) || (r.status === 404 && !state.conversaId)) throw new Error(`sem backend (HTTP ${r.status})`);
+  if (r.status === 401) {
+    definirUsuario(null);
+    return { erro: "sua sessão expirou; entre de novo para continuar esta conversa" };
+  }
   if (!r.ok) {
     const corpo = await r.json().catch(() => ({}));
-    return { erro: corpo.erro || (r.status === 422 ? "mensagem inválida ou longa demais" : `erro ${r.status}`) };
+    return { erro: corpo.erro || (typeof corpo.detail === "string" && corpo.detail) || (r.status === 422 ? "mensagem inválida ou longa demais" : `erro ${r.status}`) };
   }
   return r.json();
 }
@@ -380,6 +388,7 @@ document.querySelectorAll("[data-action]").forEach((b) =>
     if (a === "new-chat") resetChat();
     if (a === "open-panel") setPanel(true);
     if (a === "about") $("#aboutModal").showModal();
+    if (a === "history") abrirHistorico();
   })
 );
 $("#newChatTop").addEventListener("click", resetChat);
@@ -407,4 +416,220 @@ document.addEventListener("pointermove", (e) => {
 const isChromium = !!navigator.userAgentData?.brands?.some((b) => /Chromium/i.test(b.brand));
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (isChromium && !reduceMotion) document.documentElement.classList.add("refract");
+
+/* ---------------- conta, histórico e memórias ---------------- */
+async function api(caminho, { metodo = "GET", corpo } = {}) {
+  const r = await fetch(caminho, {
+    method: metodo,
+    headers: { "Content-Type": "application/json" },   // o backend exige JSON em rotas que alteram dados
+    body: corpo === undefined ? undefined : JSON.stringify(corpo),
+  });
+  const dados = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(dados.detail || dados.erro || `erro ${r.status}`), { status: r.status });
+  return dados;
+}
+
+let toastTimer;
+function mostrarToast(texto) {
+  const t = $("#toast");
+  t.textContent = texto;
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.hidden = true; }, 5000);
+}
+
+function definirUsuario(u) {
+  state.usuario = u && u.logado ? u : null;
+  const logado = !!state.usuario;
+  $("#accountSub").textContent = logado ? (state.usuario.papel === "revisor" ? "Revisor" : "Minha conta") : "Visitante";
+  $("#accountName").textContent = logado ? state.usuario.nome_usuario : "Entrar ou criar conta";
+  $("#accountIni").textContent = logado ? state.usuario.nome_usuario[0].toUpperCase() : "";
+  if (!logado) {
+    $("#accountIni").innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg>';
+    state.conversaId = null;
+  }
+  app.dataset.logado = logado ? "sim" : "nao";
+}
+
+/* entrar / criar conta */
+let modoAuth = "entrar";
+function abrirAuth(dica) {
+  if (dica) $("#authHint").textContent = dica;
+  $("#authError").hidden = true;
+  $("#authModal").showModal();
+  $("#authUser").focus();
+}
+function trocarModoAuth(modo) {
+  modoAuth = modo;
+  document.querySelectorAll("#authModal .tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === modo));
+  document.querySelectorAll(".cadastro-only").forEach((el) => { el.hidden = modo !== "cadastro"; });
+  $("#authTitle").textContent = modo === "cadastro" ? "Criar conta no Quaestor" : "Entrar no Quaestor";
+  $("#authSubmit").textContent = modo === "cadastro" ? "Criar conta" : "Entrar";
+  $("#authPass").autocomplete = modo === "cadastro" ? "new-password" : "current-password";
+  $("#authError").hidden = true;
+}
+document.querySelectorAll("#authModal .tab").forEach((t) => t.addEventListener("click", () => trocarModoAuth(t.dataset.tab)));
+$("#authForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const erro = $("#authError");
+  erro.hidden = true;
+  const corpo = { nome_usuario: $("#authUser").value.trim().toLowerCase(), senha: $("#authPass").value };
+  if (modoAuth === "cadastro") corpo.consentimento = $("#authConsent").checked;
+  try {
+    const u = await api(modoAuth === "cadastro" ? "/api/auth/cadastro" : "/api/auth/entrar", { metodo: "POST", corpo });
+    definirUsuario(u);
+    $("#authModal").close();
+    $("#authPass").value = "";
+    resetChat();
+    mostrarToast(modoAuth === "cadastro" ? "Conta criada. Suas conversas agora ficam salvas." : `Bem-vindo(a) de volta, ${u.nome_usuario}.`);
+  } catch (err) {
+    erro.textContent = err.message;
+    erro.hidden = false;
+  }
+});
+document.querySelectorAll("[data-open-about]").forEach((a) => a.addEventListener("click", (e) => {
+  e.preventDefault();
+  $("#aboutModal").showModal();
+}));
+document.querySelectorAll("dialog [data-close]").forEach((b) => b.addEventListener("click", () => b.closest("dialog").close()));
+
+/* histórico */
+async function abrirHistorico() {
+  if (!state.usuario) return abrirAuth("Entre na sua conta para ver o histórico de conversas.");
+  const lista = $("#historyList");
+  lista.innerHTML = "";
+  try {
+    const conversas = await api("/api/conversas");
+    $("#historyEmpty").hidden = conversas.length > 0;
+    for (const c of conversas) {
+      const li = document.createElement("li");
+      const abrir = document.createElement("button");
+      abrir.className = "list-main";
+      abrir.type = "button";
+      const titulo = document.createElement("span");
+      titulo.textContent = c.titulo;
+      const data = document.createElement("small");
+      data.textContent = new Date(c.atualizada_em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+      abrir.append(titulo, data);
+      abrir.addEventListener("click", () => carregarConversa(c.id));
+      const apagar = botaoApagar(`Apagar a conversa "${c.titulo}"`, async () => {
+        await api(`/api/conversas/${c.id}`, { metodo: "DELETE" });
+        if (state.conversaId === c.id) resetChat();
+        li.remove();
+        $("#historyEmpty").hidden = lista.children.length > 0;
+      });
+      li.append(abrir, apagar);
+      lista.appendChild(li);
+    }
+    $("#historyModal").showModal();
+  } catch (err) {
+    mostrarToast(`Não consegui abrir o histórico (${err.message}).`);
+  }
+}
+
+async function carregarConversa(id) {
+  try {
+    const c = await api(`/api/conversas/${id}`);
+    $("#historyModal").close();
+    resetChat();
+    state.conversaId = c.id;
+    setView("chat");
+    for (const m of c.mensagens) addMessage(m.role === "user" ? "user" : "bot", m.content, { citations: m.citations });
+    if (c.estado?.perfil) state.perfil = c.estado.perfil;
+    state.carteira = c.estado?.carteira || null;
+    renderPanel();
+  } catch (err) {
+    mostrarToast(`Não consegui abrir a conversa (${err.message}).`);
+  }
+}
+
+function botaoApagar(rotulo, acao) {
+  const b = document.createElement("button");
+  b.className = "icon-btn sm";
+  b.type = "button";
+  b.setAttribute("aria-label", rotulo);
+  b.title = rotulo;
+  b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+  b.addEventListener("click", async () => {
+    b.disabled = true;
+    try { await acao(); } catch (err) { b.disabled = false; mostrarToast(err.message); }
+  });
+  return b;
+}
+
+/* minha conta */
+async function abrirConta() {
+  if (!state.usuario) return abrirAuth();
+  $("#accountTitle").textContent = state.usuario.nome_usuario;
+  $("#linkReview").hidden = state.usuario.papel !== "revisor";
+  $("#deleteError").hidden = true;
+  const lista = $("#memoryList");
+  lista.innerHTML = "";
+  try {
+    const mems = await api("/api/memorias");
+    $("#memoryEmpty").hidden = mems.length > 0;
+    for (const m of mems) {
+      const li = document.createElement("li");
+      const texto = document.createElement("span");
+      texto.className = "list-main";
+      texto.textContent = m.texto;
+      li.append(texto, botaoApagar("Apagar esta memória", async () => {
+        await api(`/api/memorias/${m.id}`, { metodo: "DELETE" });
+        li.remove();
+        $("#memoryEmpty").hidden = lista.children.length > 0;
+      }));
+      lista.appendChild(li);
+    }
+  } catch (err) {
+    mostrarToast(err.message);
+  }
+  $("#accountModal").showModal();
+}
+$("#accountChip").addEventListener("click", () => { setDrawer(false); abrirConta(); });
+$("#btnClearMemories").addEventListener("click", async () => {
+  if (!confirm("Apagar todas as memórias? Isso não pode ser desfeito.")) return;
+  await api("/api/memorias", { metodo: "DELETE" });
+  $("#memoryList").innerHTML = "";
+  $("#memoryEmpty").hidden = false;
+  mostrarToast("Memórias apagadas.");
+});
+$("#btnForgetProfile").addEventListener("click", async () => {
+  if (!confirm("Esquecer as respostas do seu perfil? Na próxima conversa o Quaestor vai perguntar de novo.")) return;
+  await api("/api/perfil", { metodo: "DELETE" });
+  resetChat();
+  mostrarToast("Perfil esquecido.");
+});
+$("#btnExport").addEventListener("click", async () => {
+  const dados = await api("/api/conta/dados");
+  const blob = new Blob([JSON.stringify(dados, null, 2)], { type: "application/json" });
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: "meus-dados-quaestor.json" });
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+$("#btnLogout").addEventListener("click", async () => {
+  await api("/api/auth/sair", { metodo: "POST" }).catch(() => {});
+  definirUsuario(null);
+  $("#accountModal").close();
+  resetChat();
+  mostrarToast("Você saiu da conta.");
+});
+$("#deleteForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  try {
+    await api("/api/conta", { metodo: "DELETE", corpo: { senha: $("#deletePass").value } });
+    definirUsuario(null);
+    $("#accountModal").close();
+    resetChat();
+    mostrarToast("Conta e dados excluídos.");
+  } catch (err) {
+    $("#deleteError").textContent = err.message;
+    $("#deleteError").hidden = false;
+  } finally {
+    $("#deletePass").value = "";
+  }
+});
+
+/* início: descobre se já está logado (cookie) */
+definirUsuario(null);
+fetch("/api/auth/eu").then((r) => (r.ok ? r.json() : null)).then((u) => u && definirUsuario(u)).catch(() => {});
 renderPanel();
