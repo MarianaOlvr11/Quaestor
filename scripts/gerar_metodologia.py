@@ -155,7 +155,9 @@ versao_regras: '{reg['versao']}'
     for nome, cart in reg["carteiras_modelo"].items():
         if nome in racional:
             itens = ", ".join(f"{R.CATALOGO[p]['nome']} {pct}%" for p, pct in cart.items())
-            partes.append(secao(f"Por que a carteira {PERFIL[nome].lower()} do Quaestor tem essas proporções",
+            titulo = ("Por que a carteira de reserva de emergência do Quaestor tem essas proporções" if nome == "reserva"
+                      else f"Por que a carteira do perfil {nome} do Quaestor tem essas proporções")
+            partes.append(secao(titulo,
                                 f"Composição: {itens}.", "", racional[nome]))
 
     linhas = ["O Quaestor bloqueia um produto e explica o motivo nas seguintes situações:", ""]

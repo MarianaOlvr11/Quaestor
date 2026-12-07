@@ -140,25 +140,25 @@ Quando o objetivo informado é reserva de emergência, o Quaestor usa a carteira
 
 Os percentuais das carteiras modelo são uma escolha didática do projeto Quaestor, não o resultado de uma otimização nem uma recomendação. Eles seguem três ideias: quanto mais conservador o perfil, maior a parte com liquidez diária e baixo risco; a renda variável cresce com o perfil, sempre dentro do limite dele; e a carteira é distribuída entre emissores e tipos de garantia diferentes (Tesouro Nacional e FGC) para não concentrar riscos.
 
-## Por que a carteira reserva de emergência do Quaestor tem essas proporções
+## Por que a carteira de reserva de emergência do Quaestor tem essas proporções
 
 Composição: Tesouro Selic 60%, CDB com liquidez diária 40%.
 
 Na carteira de reserva de emergência, o Tesouro Selic fica com a maior parte (60%) porque tem liquidez diária pela recompra do Tesouro Nacional, garantia do governo federal e baixa oscilação. O CDB com liquidez diária completa a reserva (40%) com resgate rápido, cobertura do FGC e um emissor diferente, o que evita depender de uma única instituição. Nenhum produto com carência ou oscilação relevante entra, porque a reserva precisa estar disponível a qualquer momento.
 
-## Por que a carteira conservador do Quaestor tem essas proporções
+## Por que a carteira do perfil conservador do Quaestor tem essas proporções
 
 Composição: Tesouro Selic 40%, CDB com liquidez diária 25%, LCI 15%, LCA 10%, Tesouro Prefixado 10%.
 
 Na carteira conservadora, 65% ficam em liquidez diária (Tesouro Selic 40% e CDB com liquidez diária 25%) para preservar o capital e o acesso ao dinheiro. LCI (15%) e LCA (10%) entram em uma parte que pode esperar o prazo mínimo, em troca da isenção de Imposto de Renda. O Tesouro Prefixado (10%) traz previsibilidade da taxa contratada, em parcela pequena por causa da oscilação em vendas antecipadas. Não há renda variável.
 
-## Por que a carteira moderado do Quaestor tem essas proporções
+## Por que a carteira do perfil moderado do Quaestor tem essas proporções
 
 Composição: Tesouro Selic 25%, CDB com liquidez diária 10%, Tesouro IPCA+ 25%, LCA 10%, Fundo multimercado 15%, ETF de ações (índice amplo) 15%.
 
 Na carteira moderada, 35% ficam em liquidez diária (Tesouro Selic 25% e CDB 10%). O Tesouro IPCA+ (25%) protege o poder de compra no médio prazo, e a LCA (10%) acrescenta renda fixa isenta. O fundo multimercado (15%) e o ETF de ações (15%) trazem diversificação e uma exposição limitada à renda variável, que fica em 15%, abaixo do limite de 30% do perfil.
 
-## Por que a carteira arrojado do Quaestor tem essas proporções
+## Por que a carteira do perfil arrojado do Quaestor tem essas proporções
 
 Composição: Tesouro Selic 10%, Tesouro IPCA+ 20%, Fundo multimercado 15%, ETF de ações (índice amplo) 25%, Fundo imobiliário (FII) 15%, Ações individuais 15%.
 
