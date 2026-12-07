@@ -24,7 +24,9 @@ e ou mas que se ao aos à às é ser são foi era como mais menos muito muita mu
 eu tu ele ela nos vos eles elas meu minha meus minhas seu sua seus suas esse essa isso
 este esta isto aquele aquela aquilo qual quais quando onde porque pois já não sim também
 ter tem têm tinha há quero queria posso pode podem devo deve the of
+dinheiro
 """.split())
+STOPWORDS |= {"".join(c for c in unicodedata.normalize("NFKD", w) if not unicodedata.combining(c)) for w in STOPWORDS}
 
 
 def _sem_acento(t: str) -> str:
@@ -38,6 +40,8 @@ SINONIMOS = {
     "bitcoin": "cripto", "btc": "cripto", "ethereum": "cripto",
     "rende": "rentab", "rendimento": "rentab", "lucro": "rentab",
     "perder": "perda", "prejuizo": "perda",
+    "compro": "compra", "comprei": "compra", "compre": "compra", "comprando": "compra",
+    "cofrinho": "caixin", "cofrinhos": "caixin", "porquinho": "caixin",
 }
 
 
@@ -120,7 +124,7 @@ class BM25:
         self.idf = {tok: math.log(1 + (n - f + 0.5) / (f + 0.5)) for tok, f in df.items()}
 
     def buscar(self, consulta: str, k: int = 4, docs: set[str] | None = None,
-               max_por_doc: int = 2) -> list[tuple[Trecho, float]]:
+               max_por_doc: int = 3) -> list[tuple[Trecho, float]]:
         q = tokenizar(consulta, consulta=True)
         pontuados = []
         for i, t in enumerate(self.trechos):
@@ -155,7 +159,7 @@ def indice() -> BM25:
     return _INDICE
 
 
-def buscar(consulta: str, k: int = 4, docs: set[str] | None = None, max_por_doc: int = 2) -> list[Trecho]:
+def buscar(consulta: str, k: int = 4, docs: set[str] | None = None, max_por_doc: int = 3) -> list[Trecho]:
     return [t for t, _ in indice().buscar(consulta, k, docs, max_por_doc)]
 
 

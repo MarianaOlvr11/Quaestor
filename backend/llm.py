@@ -189,11 +189,22 @@ def responder(historico: list[dict], estado: dict, trechos: list, sessao: str) -
                 and _ja_dito(texto, "".join(partes))):
             continue
         # o modelo às vezes emenda um trecho citado (que começa com maiúscula) a uma frase sem ponto final
-        if partes and texto[:1].isupper() and partes[-1].rstrip()[-1:].isalnum():
+        # (nunca depois de artigo ou preposição: "o Tesouro Selic", "pelo FGC")
+        if partes and texto[:1].isupper() and partes[-1].rstrip()[-1:].isalnum() \
+                and _ultima_palavra(partes[-1]) not in _LIGACAO:
             partes[-1] = partes[-1].rstrip() + ". "
         partes.append(texto)
     uso = _registrar("resposta", sessao, resp, inicio, {"trechos_enviados": len(trechos), "trechos_citados": len(citados)})
     return _limpar_texto("".join(partes)), citados, uso
+
+
+_LIGACAO = set("o a os as um uma uns umas de do da dos das no na nos nas em ao aos pelo pela pelos pelas "
+               "para pra por com sem e ou que como sobre entre até ate é são".split())
+
+
+def _ultima_palavra(t: str) -> str:
+    palavras = re.findall(r"\w+", t.lower())
+    return palavras[-1] if palavras else ""
 
 
 def _normalizar(t: str) -> str:

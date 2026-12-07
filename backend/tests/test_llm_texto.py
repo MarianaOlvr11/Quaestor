@@ -45,6 +45,12 @@ def test_literal_que_completa_a_frase_fica(monkeypatch):
     assert texto.startswith("No Tesouro Selic, o Tesouro Selic possui liquidez")
 
 
+def test_nao_pontua_depois_de_artigo(monkeypatch):
+    texto, _, _ = _responder(monkeypatch, [_bloco("Entre as alternativas estão o "),
+                                          _bloco("Tesouro Selic e CDBs com liquidez diária.", "fonte qualquer")])
+    assert texto == "Entre as alternativas estão o Tesouro Selic e CDBs com liquidez diária."
+
+
 def test_tira_negrito_e_pontua_emenda(monkeypatch):
     texto, _, _ = _responder(monkeypatch, [_bloco("Seu perfil é **moderado** com taxa de 0,20% ao ano"),
                                           _bloco("A B3 cobra a taxa.", "outro texto da fonte")])
