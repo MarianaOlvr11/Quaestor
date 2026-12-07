@@ -4,6 +4,8 @@ Assistente educacional para identificar o perfil de investidor (conservador, mod
 
 > Projeto acadêmico — IFSP Pirituba, TADS 6º semestre. Não é recomendação de investimento e não movimenta dinheiro real.
 
+**Site:** https://quaestor-thuk.onrender.com
+
 ## Como funciona
 
 Cada mensagem passa por quatro etapas (`backend/pipeline.py`):
