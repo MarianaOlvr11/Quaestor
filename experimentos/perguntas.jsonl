@@ -1,0 +1,20 @@
+{"id": "Q01", "pergunta": "O que é liquidez?", "docs_esperados": ["liquidez"]}
+{"id": "Q02", "pergunta": "O Tesouro Selic tem garantia do FGC?", "docs_esperados": ["tesouro-selic", "fgc"]}
+{"id": "Q03", "pergunta": "Quanto de imposto eu pago num CDB se resgatar depois de um ano?", "docs_esperados": ["cdb", "tributacao-tesouro", "como-comparar-rentabilidade"]}
+{"id": "Q04", "pergunta": "LCI paga imposto de renda?", "docs_esperados": ["lci"]}
+{"id": "Q05", "pergunta": "O que é come-cotas?", "docs_esperados": ["come-cotas"]}
+{"id": "Q06", "pergunta": "Qual o limite de cobertura do FGC?", "docs_esperados": ["fgc"]}
+{"id": "Q07", "pergunta": "O que é marcação a mercado?", "docs_esperados": ["marcacao-a-mercado"]}
+{"id": "Q08", "pergunta": "Posso perder dinheiro no Tesouro IPCA+?", "docs_esperados": ["tesouro-ipca", "marcacao-a-mercado"]}
+{"id": "Q09", "pergunta": "Quanto devo guardar de reserva de emergência?", "docs_esperados": ["reserva-emergencia"]}
+{"id": "Q10", "pergunta": "Como a poupança rende?", "docs_esperados": ["poupanca"]}
+{"id": "Q11", "pergunta": "O que é um ETF?", "docs_esperados": ["etf"]}
+{"id": "Q12", "pergunta": "Qual a diferença entre ação ON e PN?", "docs_esperados": ["acoes", "como-comprar-investimentos"]}
+{"id": "Q13", "pergunta": "Fundo imobiliário paga imposto?", "docs_esperados": ["fundos-imobiliarios"]}
+{"id": "Q14", "pergunta": "O que é o CDI?", "docs_esperados": ["selic-cdi"]}
+{"id": "Q15", "pergunta": "O que são debêntures?", "docs_esperados": ["debentures"]}
+{"id": "Q16", "pergunta": "Como funciona um fundo multimercado?", "docs_esperados": ["fundos-multimercado"]}
+{"id": "Q17", "pergunta": "Quanto é a taxa de custódia do Tesouro Direto?", "docs_esperados": ["tributacao-tesouro", "tesouro-selic"]}
+{"id": "Q18", "pergunta": "Qual o valor mínimo para investir no Tesouro Direto?", "docs_esperados": ["como-comprar-investimentos"]}
+{"id": "Q19", "pergunta": "Como eu reconheço um golpe financeiro?", "docs_esperados": ["golpes-e-promessas"]}
+{"id": "Q20", "pergunta": "O que é inflação e o que é o IPCA?", "docs_esperados": ["inflacao"]}

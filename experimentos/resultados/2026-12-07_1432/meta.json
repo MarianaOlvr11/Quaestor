@@ -1,0 +1,12 @@
+{
+ "data": "2026-12-07T14:32:53",
+ "simulado": false,
+ "modelo": "claude-haiku-5-5",
+ "esforco_extracao": "low",
+ "esforco_resposta": "low",
+ "rag_k": 6,
+ "versao_regras": "0.1",
+ "repeticoes": 3,
+ "n_cenarios": 42,
+ "n_perguntas": 20
+}

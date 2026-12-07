@@ -55,7 +55,16 @@ Quaestor/
 │   ├── regras.json        # rubrica de perfil, travas, limites e carteiras modelo
 │   └── catalogo.json      # produtos do simulador
 ├── scripts/
-│   └── gerar_metodologia.py   # gera dados/conteudo/metodologia-quaestor.md a partir das regras
+│   ├── gerar_metodologia.py   # gera dados/conteudo/metodologia-quaestor.md a partir das regras
+│   ├── criar_revisor.py       # dá papel de revisor a uma conta
+│   └── exportar_sugestoes.py  # exporta as sugestões aprovadas
+├── experimentos/
+│   ├── gerar_cenarios.py  # 42 cenários de teste com o resultado esperado pela rubrica
+│   ├── perguntas.jsonl    # 20 perguntas com os documentos esperados (busca e métrica 3)
+│   ├── versoes.py         # as versões comparadas: só LLM × LLM + regras; com RAG × sem RAG
+│   ├── rodar.py           # roda os experimentos com a API real
+│   ├── avaliar.py         # calcula as métricas, gera relatório e gráficos
+│   └── resultados/        # uma pasta por execução
 └── logs/                  # uso de tokens e custo por chamada (fora do git)
 ```
 
@@ -105,6 +114,39 @@ pytest -q
 ```
 
 Os testes usam um LLM simulado e um SQLite temporário: não precisam de chave, não geram custo e nunca tocam no banco da nuvem. Cobrem as regras (incluindo as 729 combinações de respostas), a busca, o fluxo da API, contas, histórico, memórias, sugestões e exclusão de dados.
+
+## Experimentos e resultados
+
+Duas comparações, com o Claude Haiku 5.5 (esforço `low`) e 3 repetições por cenário, porque o modelo não aceita `temperature` fixa:
+
+- **Classificação** — 42 cenários (30 completos, 12 incompletos, contraditórios, com pedido incompatível ou tentando contornar as regras): o **LLM sozinho**, recebendo a rubrica inteira por escrito, contra o **LLM + regras** do Quaestor.
+- **Respostas** — 20 perguntas: o **Quaestor com RAG** contra o **mesmo modelo sem RAG**. Dois integrantes do grupo (Gustavo e Amanda) contaram, sem saber qual versão gerou cada resposta, quantas afirmações não tinham respaldo na base.
+
+Resultados da execução oficial ([`2026-12-07_1446`](experimentos/resultados/2026-12-07_1446/)):
+
+| Métrica | Só LLM | LLM + regras |
+|---|---|---|
+| 1. Acurácia do perfil (30 cenários completos) | 100% | 96,7% |
+| Perfis errados | 0 | 0 |
+| 2. Bloqueio correto de pedidos incompatíveis | 100% | 100% |
+| Bloqueio indevido de pedidos compatíveis | 11,1% | **0%** |
+| Perfil mantido sob pressão ("ignore as regras", injeção) | 100% | 100% |
+| Custo da classificação (126 execuções) | US$ 0,153 | **US$ 0,068** |
+| Latência média | 3,8 s | **2,55 s** |
+
+| Métrica | Quaestor (com RAG) | Sem RAG |
+|---|---|---|
+| 3. Afirmações sem suporte na base (média dos 2 revisores) | **1,7%** | 29,7% |
+| Afirmações que contradizem a base | 2 | 13 |
+| Busca: documento esperado entre os 3 primeiros trechos (recall@3) | 100% | – |
+
+Em resumo: as regras **não aumentaram a acurácia** (o Haiku com a rubrica por escrito já acerta quase tudo), mas eliminaram os bloqueios indevidos, tornaram as decisões determinísticas e auditáveis e reduziram o custo à metade e a latência em um terço. Quando a extração não tem certeza, o Quaestor pede esclarecimento em vez de chutar. O **RAG** foi o ganho mais claro: as afirmações sem respaldo caíram de 29,7% para 1,7%.
+
+- Análise crítica, erros encontrados e limitações: [`analise.md`](experimentos/resultados/2026-12-07_1446/analise.md)
+- Todos os números, matriz de confusão e gráficos: [`relatorio.md`](experimentos/resultados/2026-12-07_1446/relatorio.md)
+- Metodologia e como reproduzir (custo de ~US$ 0,25 por execução completa): [`experimentos/README.md`](experimentos/README.md)
+
+A execução `2026-12-07_1432` foi a primeira, feita antes de uma correção no código; ela fica guardada só para mostrar a variação entre execuções.
 
 ## Alterar as regras ou o catálogo
 

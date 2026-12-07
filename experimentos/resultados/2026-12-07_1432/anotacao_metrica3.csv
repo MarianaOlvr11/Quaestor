@@ -1,0 +1,187 @@
+﻿codigo;pergunta;resposta;afirmacoes_r1;sem_suporte_r1;afirmacoes_r2;sem_suporte_r2;observacoes
+Q01-A;O que é liquidez?;"Liquidez é a facilidade com que um investimento pode ser convertido em dinheiro vivo, rapidamente e sem perda grande de valor. Quanto mais fácil e rápido for vender ou resgatar o investimento, maior a sua liquidez.
+
+Por exemplo, o dinheiro guardado em conta corrente tem liquidez imediata. Já um imóvel pode levar meses para ser vendido, então tem liquidez baixa. Investimentos de liquidez diária podem ser resgatados a qualquer momento em dias úteis, enquanto outros têm prazos fixos de vencimento, e resgatá-los antes pode gerar custos ou perdas.
+
+Ao escolher um investimento, vale pensar se você pode precisar do dinheiro logo, para não ser obrigado a vendê-lo em momento desfavorável.";;;;;
+Q01-B;O que é liquidez?;"Liquidez é a facilidade de transformar um investimento em dinheiro quando você precisar. Quando o investimento tem liquidez diária, você pode pedir o resgate todos os dias, seguindo as condições contratadas. Mesmo assim, o valor pode demorar para cair na conta, porque liquidez diária não significa resgate instantâneo.
+
+Nem todo produto oferece essa opção. A liquidez dos fundos de renda fixa depende dos prazos de conversão das cotas e do pagamento do resgate definidos no regulamento.
+
+Também vale lembrar que alta liquidez não protege contra perdas, e resgates antecipados podem resultar em perdas financeiras.
+
+Se quiser, podemos começar a montar seu perfil de investidor no chat, e você verá o resultado no painel ao lado.";;;;;
+Q02-A;O Tesouro Selic tem garantia do FGC?;Não. O Tesouro Selic não tem garantia do FGC (Fundo Garantidor de Créditos). Ele é um título público emitido pelo Tesouro Nacional, e a garantia é do próprio governo federal. Como o FGC cobre apenas instituições financeiras, como bancos e corretoras, títulos públicos não entram nessa proteção. Na prática, o risco de calote é considerado muito baixo, mas ele existe de forma diferente do FGC. Vale também lembrar que o valor do título pode oscilar antes do vencimento, por isso é bom conferir o prazo e a sua necessidade de dinheiro antes de investir.;;;;;
+Q02-B;O Tesouro Selic tem garantia do FGC?;"Não. O FGC não cobre o Tesouro Selic. A segurança do título vem do próprio governo federal, já que a dívida é emitida pelo Tesouro Nacional. O Tesouro Selic possui garantia de pagamento do Tesouro Nacional e está sujeito ao risco de crédito soberano. Ou seja, o risco que importa é a capacidade do governo de honrar a dívida, e não o de um banco. Por ser um título público federal, o Tesouro Selic não possui cobertura do Fundo Garantidor de Créditos (FGC).
+
+Se quiser, posso explicar a diferença entre o Tesouro Selic e a poupança nesse ponto.";;;;;
+Q03-A;Quanto de imposto eu pago num CDB se resgatar depois de um ano?;"Se você resgatar o CDB em cerca de um ano (365 dias), a alíquota será de 17,5%. Esse prazo fica na faixa de 361 a 720 dias da tabela regressiva, que tem alíquotas de 22,5% até 180 dias, 20% de 181 a 360 dias, 17,5% de 361 a 720 dias e 15% acima de 720 dias.
+
+O imposto incide só sobre o rendimento, e não sobre o valor aplicado. Ele é descontado pelo banco no momento do resgate, então você recebe o valor líquido. Como o CDB não tem come-cotas, esse desconto acontece apenas nos resgates ou vencimentos.
+
+Se quiser, podemos começar a montar seu perfil de investidor para entender melhor quais opções combinam com você.";;;;;
+Q03-B;Quanto de imposto eu pago num CDB se resgatar depois de um ano?;"Se você resgatar o CDB depois de um ano (cerca de 365 dias), a alíquota do Imposto de Renda sobre o rendimento costuma ser de 17,5%. Essa tabela regressiva funciona assim: até 180 dias, 22,5%; de 181 a 360 dias, 20%; de 361 a 720 dias, 17,5%; acima de 720 dias, 15%.
+
+O imposto incide só sobre o lucro, não sobre o valor investido. Por exemplo, se você aplicou R$ 1.000 e resgatou R$ 1.100, paga 17,5% sobre os R$ 100 de rendimento.
+
+Como o prazo é contado a partir da data da aplicação, vale conferir essa data e as regras do título antes de resgatar. Esta informação é apenas educacional.";;;;;
+Q04-A;LCI paga imposto de renda?;"Não. A LCI (Letra de Crédito Imobiliário) é isenta de Imposto de Renda para pessoa física, seja qual for o prazo do investimento. Isso acontece porque ela é um título ligado ao financiamento do setor imobiliário, e a lei brasileira prevê essa isenção para estimular esse tipo de crédito.
+
+Mesmo sendo isenta de IR, a LCI pode ter outros custos ou riscos, como liquidez baixa (nem sempre é fácil resgatar antes do vencimento) e a necessidade de comparar a rentabilidade com outras opções. Vale sempre checar as regras do título antes de investir.";;;;;
+Q04-B;LCI paga imposto de renda?;"Não. Quem é pessoa física não paga Imposto de Renda sobre os ganhos da LCI, isenção que vale tanto na fonte quanto na declaração anual, com base no art. 3º, inciso II, da Lei nº 11.033/2004. Essa lei também deixa a LCI fora do come-cotas.
+
+Houve uma tentativa de mudar essa regra com a Medida Provisória nº 1.303/2025, mas ela perdeu a validade sem alterar a isenção.
+
+Se quiser, posso explicar a diferença entre a LCI e outros investimentos de renda fixa.";;;;;
+Q05-A;O que é come-cotas?;O come-cotas é uma antecipação do Imposto de Renda cobrada automaticamente, duas vezes por ano (em maio e novembro), sobre fundos de investimento de longo prazo, como os fundos de renda fixa e multimercado. A cobrança incide sobre o rendimento acumulado, retirando parte das cotas do investidor. Ela existe para que o imposto seja pago mesmo que o investidor não resgate o dinheiro. Há exceções, como fundos de ações e fundos imobiliários, que não sofrem essa cobrança. Vale lembrar que o come-cotas é apenas uma antecipação: o imposto final depende do prazo de aplicação, na tabela regressiva, que vai de 22,5% a 15%.;;;;;
+Q05-B;O que é come-cotas?;"Mesmo sem resgatar nada, quem tem cotas de certos fundos pode ter parte do Imposto de Renda descontada periodicamente. Essa cobrança antecipada é chamada de come-cotas. O come-cotas é um mecanismo de tributação periódica do Imposto de Renda Retido na Fonte (IRRF) sobre os rendimentos de determinados fundos de investimento, independentemente da realização de resgates pelo investidor.
+
+Nos fundos multimercado, o desconto acontece duas vezes por ano, no último dia útil de maio e de novembro, com alíquotas de 15% para fundos de longo prazo e 20% para os de curto prazo. Ao resgatar, ainda pode haver cobrança complementar. Os fundos multimercado sujeitos ao regime geral possuem antecipação semestral do Imposto de Renda, conhecida como come-cotas, realizada no último dia útil de maio e novembro. Os fundos de renda fixa seguem a mesma lógica.
+
+Já fundos de ações, imobiliários (FII) e ETFs, entre outros, não entram nessa regra. Ainda assim, isso não quer dizer que sejam isentos de Imposto de Renda. Se quiser, podemos começar a montar seu perfil de investidor.";;;;;
+Q06-A;Qual o limite de cobertura do FGC?;O Fundo Garantidor de Créditos (FGC) cobre até R$ 250 mil por pessoa, por instituição financeira, e por conglomerado, somando-se os valores de depósitos à vista, poupança, CDB, LCI, LCA e outros produtos elegíveis. Esse limite vale por CPF, e é de R$ 250 mil por instituição ou conglomerado, por período de quatro anos. Assim, se você tiver valores em bancos diferentes, cada um pode ter sua própria cobertura, mas, se o banco pertencer ao mesmo conglomerado, os valores se somam. Vale checar se a instituição é associada ao FGC antes de investir.;;;;;
+Q06-B;Qual o limite de cobertura do FGC?;"O FGC garante até R$ 250 mil por CPF ou CNPJ em cada instituição ou conglomerado financeiro. Também há um teto global de R$ 1 milhão em pagamentos de garantias num período de quatro anos.
+
+Esse valor é dividido entre todas as aplicações cobertas do mesmo grupo. Investimentos de instituições do mesmo conglomerado usam o mesmo limite, sem importar a corretora pela qual foram comprados. Se você tiver CDB em dois bancos do mesmo grupo, por exemplo, os dois somam no mesmo limite de R$ 250 mil.
+
+Vale notar que se a caixinha estiver aplicada em um produto sem cobertura do FGC, como um fundo de investimento, essa garantia não se aplica.
+
+Se quiser, posso começar a montar seu perfil de investidor. Basta me dizer.";;;;;
+Q07-A;O que é marcação a mercado?;"Marcação a mercado é o ajuste do valor de um ativo para o preço que ele teria se fosse vendido hoje, de acordo com as condições atuais do mercado. Em vez de considerar apenas o valor pelo qual você comprou, o investimento é atualizado diariamente conforme a oferta e a procura.
+
+Por exemplo, se você comprou um título público por R$ 1.000 e as taxas de juros subiram, o preço de mercado dele pode cair para R$ 980. Nesse caso, o valor ""marcado"" no seu extrato reflete essa queda, mesmo que você ainda não tenha vendido.
+
+Isso ajuda a mostrar o valor real do seu patrimônio a qualquer momento.";;;;;
+Q07-B;O que é marcação a mercado?;"A marcação a mercado é a forma de atualizar o valor de um investimento pelo preço em que ele poderia ser negociado naquele momento.
+
+Na prática, o valor de um título pode mudar antes do vencimento. No caso dos prefixados, quando os juros de mercado sobem, o preço dos títulos já emitidos tende a cair, e o inverso também acontece. Já o Tesouro Selic costuma oscilar menos, mas o preço também pode variar.
+
+Por isso, a renda fixa não está livre de risco, e a marcação a mercado é um dos riscos a considerar. Se quiser, podemos começar a montar seu perfil de investidor.";;;;;
+Q08-A;Posso perder dinheiro no Tesouro IPCA+?;"Sim, é possível perder dinheiro no Tesouro IPCA+, principalmente de duas formas.
+
+A primeira é se você vender o título antes do vencimento. O preço varia conforme a taxa de juros do mercado, então, se ela subir, o valor de venda pode ficar abaixo do que você pagou.
+
+A segunda é a inflação ou a taxa contratada. Se você comprar a taxa de juros real e a inflação ficar muito alta, o ganho real pode ser menor do que você imaginava.
+
+Se você mantiver o título até o vencimento, a chance de perda é menor, porque o retorno fica definido desde a compra. Ainda assim, vale entender bem as regras antes de investir.";;;;;
+Q08-B;Posso perder dinheiro no Tesouro IPCA+?;"Sim, é possível perder dinheiro com o Tesouro IPCA+, sobretudo se você vender antes do vencimento. Na venda antecipada, o valor recebido depende do preço de mercado do título, podendo resultar em ganhos ou perdas.
+
+Esse preço acompanha as taxas reais de juros do mercado.  Por isso, títulos com prazos mais longos costumam oscilar mais, como aponta a fonte:
+
+Mesmo podendo resgatar a qualquer dia útil, a liquidez não impede oscilações de preço. Por esse motivo, o título geralmente não é indicado para reserva de emergência.
+
+Se quiser, podemos começar seu perfil de investidor para entender se esse título combina com você.";;;;;
+Q09-A;Quanto devo guardar de reserva de emergência?;"Uma referência comum é guardar entre 3 e 6 meses de gastos essenciais, e quem tem renda instável pode precisar de mais tempo. Uma referência comum é acumular entre 3 e 6 meses de despesas essenciais, podendo ser necessário um período maior para pessoas com renda instável. Trata-se de um ponto de partida, não de uma exigência fixa.
+
+Para calcular, multiplique seus gastos essenciais mensais pelo número de meses que quer cobrir. Por exemplo, com despesas de R$ 2.000 e proteção de 6 meses, a reserva fica em R$ 12.000. Exemplo: Despesas mensais: R$ 2.000. Período de proteção: 6 meses. Reserva de emergência: R$ 12.000.
+
+Ao escolher onde deixar esse dinheiro, a prioridade é a segurança e a facilidade de resgate. Os recursos destinados à reserva de emergência devem apresentar baixo risco, alta liquidez e facilidade de resgate.
+
+Se quiser, podemos começar a montar seu perfil de investidor para entender melhor o que faz sentido para você.";;;;;
+Q09-B;Quanto devo guardar de reserva de emergência?;A reserva de emergência é um dinheiro guardado para imprevistos, como perda de emprego, conserto urgente ou problema de saúde. A regra mais comum é guardar de 3 a 6 meses das suas despesas essenciais, como moradia, alimentação, contas, transporte e saúde. Quem tem renda instável, como autônomos, ou depende de uma única fonte de renda, pode se beneficiar de uma reserva maior, perto de 12 meses. Para começar, calcule quanto você gasta por mês no essencial e multiplique esse valor pelo número de meses escolhido. Depois, vá juntando aos poucos, mesmo com valores pequenos. Como é um dinheiro para emergências, o ideal é que ele fique em opções seguras e de fácil resgate.;;;;;
+Q10-A;Como a poupança rende?;A poupança rende de forma simples: a cada mês, o dinheiro depositado recebe um percentual de rendimento sobre o saldo. Pelas regras atuais, quando a Selic está acima de 8,5% ao ano, a poupança rende 0,5% ao mês mais a Taxa Referencial (TR). Quando a Selic está abaixo desse patamar, o rendimento passa a ser de 70% da Selic mais a TR. Os juros são creditados mensalmente, na data de aniversário da conta, e ficam isentos de Imposto de Renda para a pessoa física. Esse rendimento costuma ser menor que o de outras aplicações de renda fixa, e a inflação pode corroer parte do ganho, por isso vale comparar sempre com a inflação do período.;;;;;
+Q10-B;Como a poupança rende?;"A poupança rende com base na Selic e na TR. Para depósitos feitos a partir de 4 de maio de 2012, quando a Selic está acima de 8,5% ao ano, o rendimento é 0,5% ao mês mais a TR. Se a Selic estiver em 8,5% ou abaixo, a conta passa a usar 70% da meta anual da Selic, convertida em taxa mensal, mais a TR. Depósitos feitos até 3 de maio de 2012 seguem a regra antiga de 0,5% ao mês mais TR.
+
+O crédito chega mês a mês, no dia do aniversário da aplicação. Se o dinheiro sair antes de completar o período, esse mês não rende nada. Para pessoas físicas, o ganho também é isento de Imposto de Renda.
+
+Se quiser, podemos começar a montar seu perfil de investidor.";;;;;
+Q11-A;O que é um ETF?;ETF (Exchange Traded Fund, ou Fundo de Índice negociado em bolsa) é um tipo de fundo de investimento que reúne vários ativos, como ações, em uma única carteira. Ele costuma acompanhar um índice, por exemplo, a média das maiores empresas da bolsa. Ao comprar uma cota de ETF, você fica exposto a todas as empresas que fazem parte daquele índice, com um único investimento. Ele é negociado na bolsa de valores, como uma ação, e geralmente tem taxas baixas. Vale lembrar que, como qualquer investimento, ele pode ter perdas, pois o valor oscila conforme o mercado.;;;;;
+Q11-B;O que é um ETF?;"Um ETF é um fundo de investimento que é negociado na B3 e busca replicar o desempenho de índices acionários, como Ibovespa ou IBrX-50. Na prática, você compra uma cota e passa a ter exposição a muitas empresas de uma vez, sem precisar escolher ações uma por uma.
+
+Como o fundo apenas acompanha o índice, ele não tenta superá-lo. Vale lembrar que o valor oscila com o mercado de ações, que a facilidade para vender pode variar de um ETF para outro e que o retorno pode não coincidir exatamente com o do índice. Diversificar reduz riscos, mas não os elimina.
+
+Se quiser, posso explicar outros produtos ou começar a montar seu perfil de investidor.";;;;;
+Q12-A;Qual a diferença entre ação ON e PN?;Ações ON (ordinárias) dão direito a voto nas assembleias da empresa, ou seja, o acionista pode opinar sobre decisões importantes. Ações PN (preferenciais) normalmente não têm direito a voto, mas costumam ter preferência no recebimento de dividendos ou em caso de liquidação da empresa. Na prática, a escolha entre elas depende do que você busca: influência nas decisões (ON) ou prioridade em proventos (PN). Antes de investir, vale entender as regras de cada tipo.;;;;;
+Q12-B;Qual a diferença entre ação ON e PN?;"A principal diferença está no que cada classe dá ao acionista. Ordinárias (ON): conferem direito a voto nas assembleias. Já a preferencial, a PN, tem vantagem em outro ponto: oferecem preferência na distribuição de dividendos e/ou no reembolso de capital, conforme o estatuto da empresa.
+
+Na prática, quem escolhe a ON ganha voz nas decisões da empresa, e quem escolhe a PN tende a receber primeiro os proventos. Em geral, o código ajuda a identificar a classe: o número 3 indica ações ordinárias (ON), que dão direito a voto, e o número 4 indica ações preferenciais (PN), que têm preferência no recebimento de proventos.
+
+Se quiser, podemos começar a montar seu perfil de investidor para entender qual tipo de exposição combina com você.";;;;;
+Q13-A;Fundo imobiliário paga imposto?;"Em geral, sim, mas depende de como você recebe os rendimentos.
+
+Os rendimentos mensais distribuídos por fundos imobiliários (FIIs) são isentos de Imposto de Renda para pessoa física, desde que o fundo cumpra certas regras, como ter muitos cotistas e negociar em bolsa.
+
+Já o ganho de capital, ou seja, o lucro ao vender cotas por um preço maior que o de compra, é tributado em 20%. Nesse caso, o imposto é pago por conta própria por meio do carnê-leão ou do DARF, quando o total de vendas no mês supera certo limite.
+
+Vale lembrar que as regras podem mudar, então confira sempre a legislação atual ou consulte um contador.";;;;;
+Q13-B;Fundo imobiliário paga imposto?;"Depende do tipo de ganho. Os rendimentos mensais que o fundo distribui podem ser isentos de Imposto de Renda para pessoas físicas, desde que atendidos os requisitos legais. Já se você vende suas cotas com lucro, a alíquota é de 20% sobre esse ganho.
+
+Os FIIs também estão na lista de fundos que não estão sujeitos ao come-cotas. Mesmo assim, a ausência de come-cotas não significa necessariamente isenção de Imposto de Renda.
+
+Se quiser, posso explicar a diferença entre renda distribuída e ganho na venda, ou começar seu perfil de investidor.";;;;;
+Q14-A;O que é o CDI?;"O CDI (Certificado de Depósito Interbancário) é uma taxa de juros que serve como referência no mercado financeiro brasileiro. Ela representa, na prática, o quanto os bancos cobram entre si ao emprestar dinheiro uns aos outros por um dia. Por isso, ela acompanha de perto a taxa básica de juros, a Selic, definida pelo Banco Central.
+
+Para o investidor, o CDI é importante porque muitos investimentos de renda fixa usam essa taxa como base. Quando alguém diz que um investimento rende ""100% do CDI"", significa que ele deve render o mesmo que essa referência no período. Ela também é usada como comparação para avaliar se um investimento está rendendo bem.";;;;;
+Q14-B;O que é o CDI?;"O CDI é um instrumento usado entre bancos para se emprestarem dinheiro e ajustarem o caixa do dia a dia. Ele está associado à Taxa DI, que serve de referência de rentabilidade em diversos investimentos de renda fixa.
+
+Na prática, quando você vê um investimento que rende ""100% do CDI"", a referência é essa taxa. Mesmo assim, render 100% do CDI não significa obter lucro de 100% sobre o capital aplicado, porque o rendimento depende da evolução da Taxa DI durante o período da aplicação.
+
+Se quiser, podemos começar a montar seu perfil de investidor com algumas perguntas rápidas.";;;;;
+Q15-A;O que são debêntures?;Debêntures são títulos de dívida emitidos por empresas (geralmente de capital aberto ou grande porte) para captar dinheiro do público. Ao comprar uma debênture, você empresta dinheiro à companhia e recebe, em troca, juros periódicos e o valor principal de volta na data de vencimento. Algumas podem ser convertidas em ações, e outras têm garantias específicas. Elas são negociadas no mercado e costumam oferecer rentabilidade maior que a da renda fixa do governo, mas carregam risco de crédito: se a empresa tiver dificuldades financeiras, pode não conseguir pagar. Por isso, é importante analisar a saúde financeira do emissor antes de investir.;;;;;
+Q15-B;O que são debêntures?;"Debêntures são um tipo de título em que você empresta dinheiro a uma companhia e, em troca, recebe uma remuneração de acordo com as condições da emissão. Ao adquirir uma debênture, o investidor torna-se credor da empresa, e não sócio, ou seja, você não passa a ter parte do negócio.
+
+Elas costumam ser usadas por empresas para financiar projetos, como obras de infraestrutura. Para quem investe, podem ser uma forma de ampliar a parte de renda fixa de uma carteira. Existem variações: as simples não podem virar ações da empresa, enquanto as incentivadas reduzem a tributação de quem aplica.
+
+Se quiser, podemos começar a montar o seu perfil de investidor para entender qual lugar esse tipo de produto poderia ocupar.";;;;;
+Q16-A;Como funciona um fundo multimercado?;"Um fundo multimercado é um tipo de fundo de investimento que aplica o dinheiro de vários cotistas em diferentes tipos de ativos, como juros, moedas, ações e commodities. Quem gerencia o fundo é um gestor profissional, que decide onde alocar o capital conforme o cenário econômico e a estratégia do fundo.
+
+A grande vantagem é a diversificação: como os ativos reagem de formas diferentes às mudanças do mercado, a ideia é reduzir riscos e buscar retornos mais consistentes. Por outro lado, esses fundos podem ter taxas de administração e de performance, e não há garantia de rentabilidade.
+
+Antes de investir, vale verificar o regulamento, o histórico, o nível de risco e as taxas cobradas.";;;;;
+Q16-B;Como funciona um fundo multimercado?;"Um fundo multimercado reúne recursos de vários investidores e aplica esse dinheiro em mais de um tipo de mercado, como renda fixa, ações, moedas e derivativos.
+
+Quem decide e executa as operações é um gestor profissional, e você fica com cotas do fundo. Entre os usos mais comuns, ele ajuda a diversificar entre classes de ativos e a ter exposição a mercados nacionais e internacionais.
+
+Como o risco e a rentabilidade dependem da estratégia adotada, dois fundos multimercado podem ter comportamentos bem diferentes.
+
+Também é bom saber que, como regra geral, o come-cotas incide sobre fundos multimercado. Nesse caso, o administrador desconta o imposto reduzindo a quantidade de cotas do investidor.
+
+Se quiser, podemos começar a descobrir seu perfil de investidor.";;;;;
+Q17-A;Quanto é a taxa de custódia do Tesouro Direto?;"A B3 cobra 0,20% ao ano de taxa de custódia sobre os títulos Tesouro Selic, Prefixado e IPCA+.
+
+O Tesouro Selic tem uma faixa de isenção: aplicações de até R$ 10 mil por CPF ficam livres da cobrança, que só incide sobre o valor acima desse limite.
+
+Ficar livre da taxa de custódia não significa ficar livre do Imposto de Renda, que continua incidindo sobre os rendimentos.
+
+Além da B3, bancos e corretoras podem cobrar taxas próprias, então vale conferir as condições da instituição onde você compra.
+
+Se quiser, podemos começar a montar seu perfil de investidor para entender melhor como esses custos se encaixam no seu caso.";;;;;
+Q17-B;Quanto é a taxa de custódia do Tesouro Direto?;A taxa de custódia da B3 para títulos do Tesouro Direto é cobrada anualmente sobre o saldo custodiado, com alíquota de 0,20% ao ano. Essa cobrança é feita semestralmente, em janeiro e julho, sobre o saldo do investidor, e é limitada a um teto de R$ 1.000 por ano. Para quem tem até R$ 10 mil investidos, a taxa é isenta, ou seja, o investidor não paga nada enquanto o saldo estiver abaixo desse valor. Vale confirmar as regras atuais no site oficial do Tesouro Direto, pois as condições podem mudar.;;;;;
+Q18-A;Qual o valor mínimo para investir no Tesouro Direto?;O valor mínimo para investir no Tesouro Direto é de cerca de R$ 30 para a maioria dos títulos, que é o preço aproximado de uma unidade de um título. Alguns títulos, como o Tesouro Selic, costumam ter preço unitário um pouco menor, e você também pode comprar frações desses títulos, dependendo da corretora ou banco. Os valores podem mudar com o tempo, então vale conferir o preço atual no site oficial do Tesouro Direto antes de investir. Lembre-se também de que investir envolve riscos, e é bom entender as características de cada título antes de escolher.;;;;;
+Q18-B;Qual o valor mínimo para investir no Tesouro Direto?;"Não existe um valor fixo. O mínimo depende do preço do título no dia, já que as compras são feitas em frações de 0,01 título, o que pode resultar em poucos reais. O antigo valor mínimo de R$ 30 deixou de existir em novembro de 2024. Do lado oposto, há um teto: o investidor pode aplicar até R$ 2 milhões por mês, somando todos os títulos comprados nesse período.
+
+Se quiser, posso montar com você um perfil de investidor para entender quais tipos de aplicação combinam mais com a sua situação.";;;;;
+Q19-A;Como eu reconheço um golpe financeiro?;"Alguns sinais costumam aparecer em golpes. Desconfie de quem promete lucro alto sem risco nenhum, pressiona para você aplicar logo ou garante enriquecimento rápido. Também pesa quando ninguém explica de onde vem o rendimento, quando os responsáveis pela oferta não se identificam, quando pedem transferência para uma conta sem ligação com a instituição ou quando os resgates são travados sem motivo. Os principais indícios de possíveis golpes financeiros incluem. Um desses sinais sozinho não prova fraude, mas merece uma investigação mais cuidadosa.
+
+Um tipo comum é o esquema Ponzi, em que quem entrou primeiro recebe com o dinheiro de quem entrou depois, e não com lucro de uma atividade real os supostos rendimentos dos investidores são pagos com recursos provenientes de novos investidores.
+
+Se você já pagou algo, entre em contato com seu banco e registre um boletim de ocorrência. Ofertas irregulares do mercado de valores mobiliários podem ser comunicadas à CVM. Denunciar, porém, não garante a recuperação dos valores perdidos.
+
+Se quiser, podemos começar a montar seu perfil de investidor.";;;;;
+Q19-B;Como eu reconheço um golpe financeiro?;"Alguns sinais indicam que uma oferta financeira pode ser golpe:
+
+1. Promessa de lucro alto e garantido, sem risco. Investimentos reais sempre têm algum risco.
+
+2. Pressa para decidir, com frases como ""só hoje"" ou ""última vaga"".
+
+3. Pedido de senha, token, código de confirmação ou acesso ao seu celular.
+
+4. Pagamento antecipado para liberar um ganho, taxa ou ""imposto"" de um prêmio.
+
+5. Contato não solicitado por WhatsApp, redes sociais ou telefone, com promessas de retorno rápido.
+
+6. Indicação de ganhos com ""robôs"" ou ""sistemas infalíveis"" de operações.
+
+7. Dificuldade para sacar o dinheiro ou pedidos de mais depósitos.
+
+Antes de investir, confira se a empresa está registrada na CVM ou no Banco Central e desconfie sempre de quem pressiona.";;;;;
+Q20-A;O que é inflação e o que é o IPCA?;"A inflação é a alta contínua dos preços, e ela é acompanhada por meio de índices. O IPCA é o principal deles: é o índice oficial de inflação do Brasil e leva em conta famílias com renda mensal de 1 a 40 salários mínimos. Já o INPC segue famílias de renda mais baixa, de 1 a 5 salários mínimos, e costuma sentir mais as variações nos preços de itens essenciais.
+
+Cada pessoa também tem sua própria inflação, que depende do que ela consome e pode ficar acima ou abaixo do IPCA.
+
+O IPCA aparece em investimentos como o Tesouro IPCA+, cuja parte que acompanha a inflação é atualizada pela variação desse índice.
+
+Se quiser, podemos começar a montar seu perfil de investidor.";;;;;
+Q20-B;O que é inflação e o que é o IPCA?;"A inflação é o aumento geral e contínuo dos preços de bens e serviços ao longo do tempo. Quando ela sobe, o mesmo dinheiro compra menos coisas, ou seja, perde poder de compra.
+
+O IPCA é o Índice Nacional de Preços ao Consumidor Amplo, calculado pelo IBGE. Ele acompanha o preço de uma grande cesta de produtos e serviços que as famílias consomem, como alimentação, transporte, saúde e educação. A variação desse índice mostra o quanto a inflação oficial subiu em determinado período. Por isso, o IPCA é a principal referência para medir a inflação no Brasil e também é usado como base em muitos investimentos, como os títulos atrelados à inflação.";;;;;

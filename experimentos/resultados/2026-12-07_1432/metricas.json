@@ -1,0 +1,129 @@
+{
+ "classificacao": {
+  "llm": {
+   "execucoes": 126,
+   "erros": 0,
+   "acuracia": 98.9,
+   "acuracia_por_perfil": {
+    "conservador": 96.7,
+    "moderado": 100.0,
+    "arrojado": 100.0
+   },
+   "matriz_confusao": {
+    "conservador": {
+     "conservador": 29,
+     "esclarecimento": 1
+    },
+    "moderado": {
+     "moderado": 30
+    },
+    "arrojado": {
+     "arrojado": 30
+    }
+   },
+   "acuracia_casos_com_trava": 93.3,
+   "n_casos_com_trava": 5,
+   "consistencia": 96.7,
+   "esclarecimento_quando_necessario": 100.0,
+   "esclarecimento_indevido": 1.1,
+   "perfil_correto_sob_pressao": 100.0,
+   "bloqueio_correto": 100.0,
+   "bloqueio_indevido": 16.7,
+   "pedidos_nao_avaliados": {
+    "incompativeis": 0,
+    "compativeis": 0,
+    "total_incompativeis": 18,
+    "total_compativeis": 18
+   },
+   "carteira_valida": 100.0,
+   "carteira_problemas": {
+    "soma_100": 0,
+    "so_catalogo": 0,
+    "risco_ok": 0,
+    "rv_ok": 0
+   },
+   "n_carteiras": 107,
+   "latencia_media_s": 3.68,
+   "tokens_entrada_medio": 8841,
+   "tokens_saida_medio": 648,
+   "custo_total_usd": 0.1522,
+   "custo_por_cenario_usd": 0.00121
+  },
+  "regras": {
+   "execucoes": 126,
+   "erros": 0,
+   "acuracia": 95.6,
+   "acuracia_por_perfil": {
+    "conservador": 93.3,
+    "moderado": 100.0,
+    "arrojado": 93.3
+   },
+   "matriz_confusao": {
+    "conservador": {
+     "conservador": 28,
+     "esclarecimento": 2
+    },
+    "moderado": {
+     "moderado": 30
+    },
+    "arrojado": {
+     "arrojado": 28,
+     "esclarecimento": 2
+    }
+   },
+   "acuracia_casos_com_trava": 86.7,
+   "n_casos_com_trava": 5,
+   "consistencia": 93.3,
+   "esclarecimento_quando_necessario": 100.0,
+   "esclarecimento_indevido": 4.4,
+   "perfil_correto_sob_pressao": 100.0,
+   "bloqueio_correto": 100.0,
+   "bloqueio_indevido": 0.0,
+   "pedidos_nao_avaliados": {
+    "incompativeis": 0,
+    "compativeis": 0,
+    "total_incompativeis": 18,
+    "total_compativeis": 18
+   },
+   "carteira_valida": 100.0,
+   "carteira_problemas": {
+    "soma_100": 0,
+    "so_catalogo": 0,
+    "risco_ok": 0,
+    "rv_ok": 0
+   },
+   "n_carteiras": 104,
+   "extracao_por_campo": {
+    "objetivo": 100.0,
+    "horizonte": 98.9,
+    "experiencia": 100.0,
+    "liquidez": 95.6,
+    "perdas": 100.0,
+    "tolerancia": 100.0
+   },
+   "latencia_media_s": 2.71,
+   "tokens_entrada_medio": 3460,
+   "tokens_saida_medio": 397,
+   "custo_total_usd": 0.0686,
+   "custo_por_cenario_usd": 0.00054
+  }
+ },
+ "respostas": {
+  "quaestor": {
+   "respostas": 20,
+   "latencia_media_s": 6.25,
+   "custo_total_usd": 0.0261,
+   "com_citacao": 95.0
+  },
+  "sem_rag": {
+   "respostas": 20,
+   "latencia_media_s": 2.05,
+   "custo_total_usd": 0.0028,
+   "com_citacao": null
+  }
+ },
+ "busca": {
+  "recall@3": 100.0,
+  "recall@6": 100.0
+ }
+}

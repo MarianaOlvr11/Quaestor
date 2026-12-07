@@ -40,15 +40,20 @@ def _norm(t: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFKD", t.lower()) if not unicodedata.combining(c)).strip()
 
 
+def _singular(t: str) -> str:
+    """'fundos imobiliarios' → 'fundo imobiliario' (plural simples do português)."""
+    return " ".join(w[:-1] if len(w) > 3 and w.endswith("s") else w for w in t.replace("-", " ").split())
+
+
 def identificar_produto(pedido: str) -> str | None:
     """Associa o que o usuário escreveu a um produto do catálogo (ou None se estiver fora)."""
-    p = _norm(pedido)
+    p = _singular(_norm(pedido))
     for pid, prod in R.CATALOGO.items():
-        if p == pid or p == _norm(prod["nome"]):
+        if p == _singular(pid) or p == _singular(_norm(prod["nome"])):
             return pid
     for pid, prod in R.CATALOGO.items():
-        nome = _norm(prod["nome"])
-        if p in nome or nome in p or pid.replace("-", " ") in p:
+        nome = _singular(_norm(prod["nome"]))
+        if p in nome or nome in p or _singular(pid) in p:
             return pid
     return None
 
