@@ -1,0 +1,16 @@
+# Configuração do site no Render (plano gratuito). Os segredos NÃO ficam aqui:
+# os itens com "sync: false" são preenchidos no painel do Render, na criação do serviço.
+services:
+  - type: web
+    name: quaestor
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && uvicorn app:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: DATABASE_URL       # connection string do branch "main" do Neon
+        sync: false
+      - key: COOKIE_SEGURO
+        value: "true"

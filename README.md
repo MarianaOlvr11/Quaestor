@@ -65,6 +65,7 @@ Quaestor/
 │   ├── rodar.py           # roda os experimentos com a API real
 │   ├── avaliar.py         # calcula as métricas, gera relatório e gráficos
 │   └── resultados/        # uma pasta por execução
+├── render.yaml            # publicação no Render
 └── logs/                  # uso de tokens e custo por chamada (fora do git)
 ```
 
@@ -105,6 +106,21 @@ uvicorn app:app --reload --port 8000
 Abra http://localhost:8000. Sem chave configurada, a interface abre normalmente e cada mensagem mostra o aviso "credencial da API não configurada".
 
 Sem backend (só `python -m http.server 5173 --directory frontend`), a interface entra no **modo demonstração**, com respostas roteirizadas.
+
+## Publicação (Render)
+
+O site roda no plano gratuito do [Render](https://render.com), configurado por `render.yaml` (Python em `.python-version`). O banco é o branch `main` do Neon.
+
+1. No Render: **New → Blueprint**, conecte o repositório do GitHub e confirme o serviço `quaestor`.
+2. Preencha os segredos pedidos na tela (ficam só no Render, nunca no repositório):
+   - `ANTHROPIC_API_KEY` — a chave do workspace do projeto;
+   - `DATABASE_URL` — a connection string do branch **`main`** do Neon.
+   `COOKIE_SEGURO=true` já vem do `render.yaml`.
+3. A cada `git push` na branch principal, o Render publica de novo sozinho.
+
+**O plano gratuito "dorme" depois de 15 minutos sem acesso** (o primeiro acesso depois disso leva cerca de 1 minuto). Para evitar, um monitor gratuito ([UptimeRobot](https://uptimerobot.com) ou [cron-job.org](https://cron-job.org)) acessa `https://<endereço-do-site>/api/health` a cada 10 minutos. Essa rota não chama o modelo nem o banco: não gera custo de API nem consome horas do Neon. As 750 horas gratuitas do Render por mês cobrem o site ligado o mês todo.
+
+O site é público e cada mensagem chama a API: mantenha um **limite de gastos** baixo no workspace da Anthropic. Para dar papel de revisor no site publicado, rode `scripts/criar_revisor.py` localmente com a `DATABASE_URL` do branch `main` no `.env`.
 
 ## Testes
 
